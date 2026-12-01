@@ -1,0 +1,64 @@
+
+services:
+
+  postgres:
+
+    image: postgres:16
+
+    container_name: hospital-db
+
+    restart: always
+
+    environment:
+
+      POSTGRES_USER: ${DB_USER:-postgres}
+
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+
+      POSTGRES_DB: ${DB_NAME:-hospital}
+
+    ports:
+
+      - "5432:5432"
+
+    volumes:
+
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    build: .
+    container_name: hospital-app
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      DB_NAME: ${DB_NAME:-hospital}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET must be set - e.g. export JWT_SECRET=$(openssl rand -hex 32)}
+    depends_on:
+      - postgres
+    ports:
+      - "8080:8080"
+
+  nginx:
+
+    image: nginx:latest
+
+    container_name: hospital-nginx
+
+    depends_on:
+
+      - app
+
+    ports:
+
+      - "8081:80"
+
+    volumes:
+
+      - ./nginx.conf:/etc/nginx/nginx.conf
+
+volumes:
+
+  postgres_data:
+  

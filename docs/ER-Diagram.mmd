@@ -1,0 +1,32 @@
+erDiagram
+
+    STAFFS {
+        bigint id PK
+        string username
+        string password
+        string hospital
+        datetime created_at
+        datetime updated_at
+    }
+
+    PATIENTS {
+        bigint id PK
+        string first_name_th
+        string middle_name_th
+        string last_name_th
+        string first_name_en
+        string middle_name_en
+        string last_name_en
+        string date_of_birth
+        string patient_hn
+        string national_id
+        string passport_id
+        string phone_number
+        string email
+        string gender
+        string hospital
+        datetime created_at
+        datetime updated_at
+    }
+
+    STAFFS ||--o{ PATIENTS : hospital
